@@ -1,0 +1,41 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment variables & secrets
+.env
+.env.*
+*.key
+*.pem
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Raw archive & large raw/interim/processed data files
+# (Keep checksums and documentation committed; regenerate processed data via pipeline)
+data/raw/*.zip
+data/raw/*.csv
+data/raw/*.json
+data/raw/*.md
+data/interim/*
+data/processed/*
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Temporary / local files
+*.log
+*.tmp
+scratch/
+
+# Private study/prep notes (excluded from repository)
+WALKTHROUGH_NOTES.md
+walkthrough_notes.md

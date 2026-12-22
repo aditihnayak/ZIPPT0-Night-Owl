@@ -1,0 +1,194 @@
+{
+  "orders_reconciliation": {
+    "raw_orders_rows": 340249,
+    "interim_rows": 340249,
+    "deduped_total_rows": 336547,
+    "orders_clean_rows": 325642,
+    "orders_clean_delivered": 316981,
+    "orders_clean_cancelled": 8661,
+    "refunds_clean_rows": 10005,
+    "excluded_test_rows": 900,
+    "reconciled": true
+  },
+  "duplicates": {
+    "raw_total_rows": 340249,
+    "unique_order_ids": 336547,
+    "exact_duplicate_rows_raw": 1133,
+    "semantic_only_duplicate_rows": 2569,
+    "total_duplicate_rows_removed": 3702,
+    "non_refund_duplicates_removed": 3579,
+    "real_non_refund_duplicates_removed": 3562,
+    "test_duplicates_removed": 17,
+    "refund_duplicates_removed": 123,
+    "post_standardization_conflicts": 0
+  },
+  "cities": {
+    "raw_unique_cities": 13,
+    "raw_non_canonical_rows": 102359,
+    "clean_unique_cities": 4,
+    "clean_cities": [
+      "Bengaluru",
+      "Gurugram",
+      "Hyderabad",
+      "Mumbai"
+    ]
+  },
+  "timestamps": {
+    "raw_utc_z_rows": 102224,
+    "raw_explicit_offset_rows": 0,
+    "raw_naive_ist_rows": 238025,
+    "invalid_timestamps": 0
+  },
+  "test_orders": {
+    "raw_test_rows": 917,
+    "unique_test_order_ids": 900,
+    "test_duplicates_removed": 17
+  },
+  "refunds": {
+    "raw_refund_rows": 10128,
+    "unique_refund_rows": 10005,
+    "duplicates_removed": 123,
+    "ratio_min": 0.19997818618094562,
+    "ratio_median": 0.6,
+    "ratio_max": 1.0,
+    "full_refunds": 66,
+    "partial_refunds": 9939,
+    "lag_min": 6.0,
+    "lag_max": 6.0
+  },
+  "missing_values": {
+    "raw_promo_code_nulls": 280899,
+    "clean_orders_promo_code_nulls": 267070,
+    "raw_delivered_minutes_nulls": 18921,
+    "clean_orders_delivered_minutes_nulls": 8661
+  },
+  "numeric_checks": {
+    "gmv_min": 53.51,
+    "gmv_max": 4088.4,
+    "gmv_negative": 0,
+    "discount_gt_gmv": 0,
+    "delivered_minutes_null_on_delivered": 0,
+    "delivered_minutes_non_null_on_cancelled": 0,
+    "pre_launch_night_orders": 0,
+    "hour_4_orders": 0
+  },
+  "dimensions": {
+    "customers": {
+      "raw_rows": 42000,
+      "clean_rows": 42000,
+      "raw_cols": 3,
+      "clean_cols": 4,
+      "dup_pks": 0,
+      "city_info": "0 changed"
+    },
+    "stores": {
+      "raw_rows": 28,
+      "clean_rows": 28,
+      "raw_cols": 3,
+      "clean_cols": 4,
+      "dup_pks": 0,
+      "city_info": "0 changed"
+    },
+    "riders": {
+      "raw_rows": 240,
+      "clean_rows": 240,
+      "raw_cols": 2,
+      "clean_cols": 3,
+      "dup_pks": 0,
+      "city_info": "0 changed"
+    },
+    "experiment_assignment": {
+      "raw_rows": 42000,
+      "clean_rows": 42000,
+      "raw_cols": 3,
+      "clean_cols": 3,
+      "dup_pks": 0,
+      "city_info": "N/A"
+    },
+    "cost_rider_by_hour": {
+      "raw_rows": 24,
+      "clean_rows": 24,
+      "raw_cols": 2,
+      "clean_cols": 2,
+      "dup_pks": 0,
+      "city_info": "N/A"
+    }
+  },
+  "dtypes_orders": {
+    "before": {
+      "order_id": "string",
+      "customer_id": "string",
+      "store_id": "string",
+      "rider_id": "string",
+      "city": "string",
+      "created_at": "string",
+      "source_system": "string",
+      "status": "string",
+      "gmv": "float64",
+      "discount": "float64",
+      "delivery_fee": "float64",
+      "promo_code": "string",
+      "promised_minutes": "int64",
+      "delivered_minutes": "float64",
+      "is_test": "boolean"
+    },
+    "after_orders_clean": {
+      "order_id": "string",
+      "customer_id": "string",
+      "store_id": "string",
+      "rider_id": "string",
+      "city_clean": "string",
+      "city_raw": "string",
+      "created_at_ist": "datetime64[ns, Asia/Kolkata]",
+      "order_date_ist": "string",
+      "hour_ist": "int64",
+      "is_night": "bool",
+      "since_launch": "bool",
+      "created_at_raw": "string",
+      "timestamp_source_tz": "string",
+      "source_system": "string",
+      "status": "string",
+      "gmv": "float64",
+      "discount": "float64",
+      "delivery_fee": "float64",
+      "promo_code": "string",
+      "promised_minutes": "int64",
+      "delivered_minutes": "float64",
+      "is_test": "boolean",
+      "was_duplicate_in_raw": "boolean",
+      "raw_row_count": "Int64",
+      "had_utc_in_raw": "bool",
+      "seen_source_systems": "string",
+      "has_refund_record": "bool"
+    },
+    "after_order_refunds_clean": {
+      "refund_order_id": "string",
+      "parent_order_id": "string",
+      "customer_id": "string",
+      "store_id": "string",
+      "rider_id": "string",
+      "city_clean": "string",
+      "city_raw": "string",
+      "refunded_at_ist": "datetime64[ns, Asia/Kolkata]",
+      "refund_date_ist": "string",
+      "refund_hour_ist": "int64",
+      "created_at_raw": "string",
+      "timestamp_source_tz": "string",
+      "parent_created_at_ist": "datetime64[ns, Asia/Kolkata]",
+      "parent_status": "string",
+      "parent_is_night": "bool",
+      "parent_since_launch": "bool",
+      "refund_lag_hours": "float64",
+      "status": "string",
+      "refund_gmv": "float64",
+      "parent_gmv": "float64",
+      "discount": "float64",
+      "delivery_fee": "float64",
+      "source_system": "string",
+      "was_duplicate_in_raw": "boolean",
+      "raw_row_count": "Int64",
+      "had_utc_in_raw": "bool",
+      "seen_source_systems": "string"
+    }
+  }
+}
