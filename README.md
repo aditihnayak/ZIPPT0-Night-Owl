@@ -37,44 +37,67 @@ ZIPPT0/
 │   │   ├── ingest.py               # Checksum-verified raw loader
 │   │   ├── clean_rules.py          # Explicit, deterministic cleaning functions
 │   │   └── clean_pipeline.py       # Reproducible Day 2 pipeline CLI
+│   ├── analytics/
+│   │   ├── q1_q12.py               # Day 3: SQLite + Pandas reconciled Q1-Q12 answers
+│   │   ├── unit_economics_and_habits.py  # Day 4: 896 store-night grid, waterfalls & cohorts
+│   │   └── experiment_and_forecast.py    # Day 5: SRM, ITT, W9-W16 decay & break-even forecast
+│   ├── dashboard/
+│   │   └── build_dashboard.py      # Day 6: Generates offline dashboard/index.html
 │   ├── validation/                 # Reserved for extended validation utilities
 │   └── utils/
 │       ├── config.py               # Paths & business-rule constants
 │       └── checksums.py            # SHA-256 integrity helper
 ├── tests/
-│   └── test_cleaning_pipeline.py   # 13 automated pytest checks
+│   ├── test_cleaning_pipeline.py   # 13 cleaning validation checks
+│   └── test_analytics.py           # 5 analytical reconciliation & integrity checks
 ├── reports/
 │   ├── raw_profile.json            # Full Day 1 raw profile output
-│   ├── data_quality_audit.json     # Machine-readable Day 2 audit
-│   └── data_quality_audit.md       # Human-readable Day 2 audit table
-├── sql/                            # Reserved for Day 3+ queries
-├── dashboard/                      # Reserved for Day 6 dashboard
+│   ├── data_quality_audit.{json,md}# Day 2 cleaning audit
+│   ├── q1_q12_answers.{json,md}    # Day 3 official Q1-Q12 answer table & SQL
+│   ├── unit_economics_and_habits.{json,md}  # Day 4 store-night & habit report
+│   ├── experiment_and_forecast.{json,md}    # Day 5 experiment & forecast report
+│   ├── CFO_MEMO.md                 # Day 7 executive decision memo
+│   └── FINAL_ANALYTICAL_AUDIT.md   # Independent 10-check analytical audit
+├── sql/
+│   └── q01_to_q12.sql              # Standalone reproducible SQLite queries (Q1-Q12)
+├── dashboard/
+│   └── index.html                  # Self-contained offline 5-tab interactive dashboard
 ├── PROJECT_BRIEF.md
 ├── DEVELOPMENT_PLAN.md
 ├── PROGRESS.md
 ├── DECISIONS.md
+├── FINAL_RELEASE_READINESS.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-## Quick Start (Reproduce Day 1 + Day 2)
+## Quick Start (Full End-to-End Reproduction)
 
 ```bash
 # 1. Verify raw file integrity & profile raw data (read-only)
 .venv/bin/python -m src.data.profile_raw
 
-# 2. Run the full reproducible cleaning pipeline (one command)
+# 2. Run the full reproducible cleaning pipeline
 .venv/bin/python -m src.data.clean_pipeline
 
-# 3. Run all automated validation tests
+# 3. Run Q1-Q12 SQL/Pandas reconciliation, unit economics, and experiment/forecast
+.venv/bin/python -m src.analytics.q1_q12
+.venv/bin/python -m src.analytics.unit_economics_and_habits
+.venv/bin/python -m src.analytics.experiment_and_forecast
+
+# 4. Rebuild the offline interactive dashboard (dashboard/index.html)
+.venv/bin/python -m src.dashboard.build_dashboard
+
+# 5. Run all automated validation tests
 .venv/bin/pytest -v
 ```
 
-## Key Cleaning Outputs (`reports/data_quality_audit.md`)
+## Key Outputs & Validation Summary
 
 - Raw `orders.csv`: **340,249** rows
 - Duplicate `order_id` rows removed: **3,702** (1,133 exact + 2,569 semantic-only)
 - Cleaned real non-refund orders (`orders_clean`): **325,642** (`DELIVERED`: 316,981 · `CANCELLED`: 8,661)
 - Preserved negative refund rows (`order_refunds_clean`): **10,005** (100% linked to delivered parents via `-R` stripping)
 - Excluded QA test orders (`excluded_test_orders`): **900** (retained for auditability)
-- Validation suite: **13 passed, 0 failed**
+- Analytical reconciliation: **SQLite == Pandas: PASS** (all Q1–Q12)
+- Validation suite: **18 passed, 0 failed**

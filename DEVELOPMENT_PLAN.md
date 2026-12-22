@@ -8,8 +8,9 @@
 | **Day 4** | Unit Economics & Habit Analysis | **COMPLETE** | `src/analytics/unit_economics_and_habits.py`, explicit `16×56=896` store-night grid, city/store/hourly CM, cohort retention, `reports/unit_economics_and_habits.{json,md}` | Day 3 metrics |
 | **Day 5** | Experiment Analysis & Forecasting | **COMPLETE** | `src/analytics/experiment_and_forecast.py`, SRM check, ITT lift + bootstrap CIs, W9–W16 novelty decay discovery, break-even/policy scenarios, `reports/experiment_and_forecast.{json,md}` | Day 3–4 outputs |
 | **Day 6** | Dashboard & Interactive Exploration | **COMPLETE** | `src/dashboard/build_dashboard.py` → self-contained offline `dashboard/index.html` (5 tabs, Break-Even Simulator, Ask-the-Data helper) | Day 3–5 outputs |
-| **Day 7** | Executive Memo, Final QA & Release | **COMPLETE (local)** | `reports/CFO_MEMO.md`, `tests/test_analytics.py`, full QA verification (`18 passed`). *(Public Git repo push deferred until explicitly requested.)* | All prior days |
+| **Day 7** | Executive Memo, Final QA & Release | **COMPLETE** | `reports/CFO_MEMO.md`, `reports/FINAL_ANALYTICAL_AUDIT.md`, `tests/test_analytics.py`, `18 passed`, initial push `3c3931a` to `aditihnayak/ZIPPT0-Night-Owl` | All prior days |
+| **Release QA** | Final Browser QA & Release Readiness | **CONDITIONALLY READY** | `FINAL_RELEASE_READINESS.md`, `chart-policies` SVG fix, `README.md` sync, local QA commit (unpushed pending approval). Live Chrome pass blocked by missing `DevToolsActivePort`. | Day 7 |
 
 ## Scope Status
 
-Days 1 through 7 are all **complete locally**. No files in `data/raw/` were modified (SHA-256 verified), and no external repo was pushed.
+Days 1 through 7 and repository audit are **complete** (`origin/main` at `3c3931a`; local QA fixes committed separately and **not pushed**). No files in `data/raw/` were modified (SHA-256 verified), and `WALKTHROUGH_NOTES.md` remains excluded via `.gitignore`.

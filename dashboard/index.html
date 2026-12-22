@@ -418,12 +418,20 @@ renderHBars('chart-city-cm', DATA.q12.results.Q07.map(r => ({
 })), { padL: 86, negValW: 122, posValW: 30 });
 
 // Policy comparison
+const policyShort = (p) => {
+  if (p.includes('Status Quo')) return 'Status Quo (50/50)';
+  if (p.includes('Roll Out Free')) return 'Free Delivery (100%)';
+  if (p.includes('End Free Delivery')) return 'End Free Deliv (₹25)';
+  if (p.includes('BLR+MUM')) return 'BLR+MUM only (8 stores)';
+  if (p.includes('Pause Night')) return 'Pause Night Delivery';
+  return p;
+};
 renderHBars('chart-policies', DATA.exp.annualized_policies.map(r => ({
-  label: r.policy.replace(' (50/50 free/₹25, 16 stores)', ' (50/50)').replace(' (₹25 for 100%, 16 stores)', ' (₹25 all)').replace(' (8 stores, ₹25 fee)', ' (8 stores)').replace(' to 100% (16 stores)', ' 100%').replace(' Completely', ''),
+  label: policyShort(r.policy),
   val: r.annualized_cm_inr,
   text: fmtLakh(r.annualized_cm_inr) + '/yr',
   color: r.annualized_cm_inr > 0 ? '#2dd4a0' : (r.annualized_cm_inr === 0 ? '#94a3c4' : '#ff6b7a')
-})), { padL: 178, negValW: 86, posValW: 82 });
+})), { padL: 162, negValW: 86, posValW: 86 });
 
 // Q1-Q12 table
 const qMeta = [

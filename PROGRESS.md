@@ -35,11 +35,17 @@
 - [x] **Day 6 — Interactive Dashboard (`src/dashboard/build_dashboard.py` → `dashboard/index.html`):** Built 100% offline self-contained HTML/SVG/JS dashboard (Executive Overview, Q1–Q12 SQL Explorer, Unit Economics & Interactive Break-Even Simulator, Experiment & Cohort Decay, grounded Ask-the-Data helper).
 - [x] **Day 7 — CFO Memo & QA (`reports/CFO_MEMO.md`, `tests/test_analytics.py`):** Delivered executive decision memo and automated analytical tests (`18 passed, 0 failed`).
 
-## Remaining / Optional Next Actions
+## Day 8 — Final Release Readiness & Repository QA (COMPLETE — Visual Check Pending)
 
-- Initial Git commit on `main` (currently untracked — awaiting user preference) and optional remote push once brief unlocks.
-- Visual walkthrough of `dashboard/index.html` in a browser if desired.
+- [x] Independent 10-check analytical audit saved to `reports/FINAL_ANALYTICAL_AUDIT.md` (`CFO_MEMO.md` and dashboard copy tightened for Mumbai, W16 CI, equal-SLA benchmarks, and `100%` refund cash-loss bounds).
+- [x] Published initial commit (`3c3931a`, 45 files, excluding `WALKTHROUGH_NOTES.md`) to `https://github.com/aditihnayak/ZIPPT0-Night-Owl` (public, per user confirmation).
+- [x] Automated dashboard QA (`node --check`, JSON parity `True/True/True`, 0 external refs, all 8 Ask-the-Data intents, 3 simulator presets, city & Q12 search filters, secret scan `0` hits).
+- [x] Fixed `chart-policies` left-edge SVG label clipping (`policyShort()` + `padL: 162`); all 7 SVGs verified within viewBox bounds.
+- [x] Updated `README.md`, `PROGRESS.md`, `DEVELOPMENT_PLAN.md`, and created `FINAL_RELEASE_READINESS.md`.
+- [x] Full pytest suite: **`18 passed in 2.11s`**.
+- [ ] Live Chrome visual inspection (blocked: Chrome remote debugging `DevToolsActivePort` not active; manual checklist documented in `FINAL_RELEASE_READINESS.md`).
+- [ ] Push local QA fix commit to `origin/main` (awaiting user approval).
 
 ## Current Status
 
-**All Day 1–7 local deliverables are COMPLETE and verified (`18/18` pytest checks passing).**
+**CONDITIONALLY READY** — All analytical, code, test, and repository checks pass; pending live visual check and user approval to push QA fix commit.
