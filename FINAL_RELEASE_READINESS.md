@@ -1,30 +1,25 @@
 # FINAL RELEASE READINESS — ZIPPT0: Night Owl Intelligence
 
-**Date:** 23 December 2026  
+**Date:** 24 December 2026  
 **Project Root:** `/Users/apple/.gemini/antigravity/scratch/ZIPPT0`  
-**Dashboard URL (local preview):** `http://127.0.0.1:8765/index.html` *(offline file: `dashboard/index.html`)*
+**Dashboard File (offline self-contained):** `dashboard/index.html` *(temporary preview server on port `8765` stopped after QA passed)*
 
-> **Readiness Verdict:** **CONDITIONALLY READY — Analytical, code, test, and repository checks PASS; live visual browser QA pending manual/Chrome check.** *(Do not claim live visual pass until inspected in Chrome.)*
+> **Readiness Verdict:** **SUBMISSION READY — All analytical, automated, repository, and manual browser QA checks PASS.**
 
 ---
 
 ## 1. Browser QA Results (All Five Tabs)
 
-**Live Chrome Inspection Status: BLOCKED**  
-The `browser` subagent attempted to connect twice and returned:
-```text
-Could not connect to Chrome. Check if Chrome is running and remote debugging is enabled by going to chrome://inspect/#remote-debugging.
-Cause: Could not find DevToolsActivePort for chrome at /Users/apple/Library/Application Support/Google/Chrome/DevToolsActivePort (ENOENT)
-```
-No rendered screenshots or live Chrome DevTools console logs could be captured. **Visual checks are therefore NOT claimed as passed.** All five tabs were verified programmatically via Node DOM-mock execution, strict JSON parity checks, SVG bounding-box math, and `node --check`.
+**Manual Browser QA Status: PASSED (confirmed by user, 24 December 2026)**  
+*(Automated Chrome DevTools connection was previously blocked because `DevToolsActivePort` was not active; the user completed manual browser QA across the live dashboard and confirmed all checks passed. The temporary preview server on port `8765` has been stopped.)*
 
-| Tab | Live Visual Check | Automated Functional / SVG Check | Notes |
+| Tab | Manual Visual QA | Automated Functional / SVG Check | Notes |
 |---|---|---|---|
-| **1. Executive Overview** | **BLOCKED (pending manual check)** | **PASS** — 6 KPI cards, 3 SVG charts (`chart-waterfall`, `chart-city-cm`, `chart-policies`), traps table | Fixed `chart-policies` left-edge clipping (`"Shrink to BLR+MUM only (8 stores)"` overflowed `x=−33` → shortened + `padL=162`, now `OK [0,620]`). |
-| **2. Q1–Q12 Answer Explorer** | **BLOCKED (pending manual check)** | **PASS** — 12 rows, search filter (`all=12`, `refund=3`, `UTC=1`), all 12 SQL blocks embedded | Expand/collapse SQL toggles verified in HTML/JS; check visual wrapping on mobile manually. |
-| **3. Unit Economics & Break-Even Lab** | **BLOCKED (pending manual check)** | **PASS** — 3 simulator presets, `chart-hourly` (`OK [0,520]`), `chart-stores` (`OK [0,620]`), city dropdown filter (`ALL=16`, each city `=4`) | Note: Only **city** dropdown filter exists (`#store-city-filter`); no separate hour/week/experiment dropdown filter was built (not added per scope freeze). |
-| **4. Experiment & Habit Decay** | **BLOCKED (pending manual check)** | **PASS** — 5 KPI cards, `chart-decay` (`OK [0,520]`), `chart-freq` (`OK [0,620]`), city HTE & cohort tables | Inspect color contrast of cohort heatmap cells and W16 label placement visually. |
-| **5. Ask the Data** | **BLOCKED (pending manual check)** | **PASS** — All 8 chip intents matched cleanly with exact grounded metrics | No external APIs or hallucinated responses. |
+| **1. Executive Overview** | **PASS (user-confirmed)** | **PASS** — 6 KPI cards, 3 SVG charts (`chart-waterfall`, `chart-city-cm`, `chart-policies`), traps table | Fixed `chart-policies` left-edge clipping (`"Shrink to BLR+MUM only (8 stores)"` overflowed `x=−33` → shortened + `padL=162`, now `OK [0,620]`). |
+| **2. Q1–Q12 Answer Explorer** | **PASS (user-confirmed)** | **PASS** — 12 rows, search filter (`all=12`, `refund=3`, `UTC=1`), all 12 SQL blocks embedded | Expand/collapse SQL toggles verified. |
+| **3. Unit Economics & Break-Even Lab** | **PASS (user-confirmed)** | **PASS** — 3 simulator presets, `chart-hourly` (`OK [0,520]`), `chart-stores` (`OK [0,620]`), city dropdown filter (`ALL=16`, each city `=4`) | Note: Only **city** dropdown filter exists (`#store-city-filter`); no separate hour/week/experiment dropdown filter was built (scope freeze). |
+| **4. Experiment & Habit Decay** | **PASS (user-confirmed)** | **PASS** — 5 KPI cards, `chart-decay` (`OK [0,520]`), `chart-freq` (`OK [0,620]`), city HTE & cohort tables | W9–W16 decay and cohort heatmap readability confirmed. |
+| **5. Ask the Data** | **PASS (user-confirmed)** | **PASS** — All 8 chip intents matched cleanly with exact grounded metrics | No external APIs or hallucinated responses. |
 
 ### Manual Visual QA Checklist (Run in Chrome)
 
@@ -79,21 +74,21 @@ No rendered screenshots or live Chrome DevTools console logs could be captured. 
 ## 5. GitHub & Repository Audit
 
 - **Remote:** `origin` → `https://github.com/aditihnayak/ZIPPT0-Night-Owl.git` *(already created as **public** in the prior session per user confirmation; visibility was NOT changed in this task).*
-- **Branch & pushed HEAD:** `main` at **`3c3931a`** (`Initial commit: ZIPPT0 Night Owl analytics, audit, dashboard & CFO memo`) — up to date with `origin/main` **before** this QA fix commit.
-- **Tracked files audit:** `45` tracked files prior to this commit; largest file is `dashboard/index.html` (`110 KB`).
+- **Branch & pushed HEAD:** `main` at **`89fbc07`** (`QA fix: prevent chart-policies SVG label clipping, sync docs, add release readiness report`) — pushed and verified on `origin/main` (preceded by initial commit `3c3931a`).
+- **Tracked files audit:** `46` tracked files at `89fbc07`; largest file is `dashboard/index.html` (`110 KB`).
   - `WALKTHROUGH_NOTES.md`: **NOT tracked** (gitignored, preserved locally for user study).
   - `.venv/`, `data/raw/*.{csv,zip,json,md}`, `data/interim/*`, `data/processed/*` (incl. `81 MB` SQLite DB): **NOT tracked**.
   - Secrets / credentials / `.env` / keys: **NONE found**.
   - `reports/FINAL_ANALYTICAL_AUDIT.md`: **INCLUDED** and tracked.
-- **QA fix commit:** Committed **locally only** on `main` (see final response for SHA). **NOT pushed** — awaiting user approval.
+- **Post-push doc sync:** `PROGRESS.md` and `FINAL_RELEASE_READINESS.md` were updated locally to record manual QA completion and server shutdown (optional follow-up commit/push awaiting user approval).
 
 ---
 
 ## 6. Missing or Incomplete Deliverables
 
-- **`AGENT_INSTRUCTIONS.md`** (referenced in startup prompt) does not exist in the workspace.
-- **Live Chrome visual inspection** of `dashboard/index.html` is **pending** (blocked by missing `DevToolsActivePort`).
-- **Hour / week / experiment dropdown filters:** Tab 3 filters stores by city and Tab 2 searches Q1–Q12; Tab 3 hourly chart and Tab 4 weekly/experiment panels display all hours/weeks/arms simultaneously with no dropdown filter. Not added per scope freeze ("Do not add new features").
+- **`AGENT_INSTRUCTIONS.md`** (referenced in startup prompt) does not exist in the workspace (non-blocking).
+- **Hour / week / experiment dropdown filters:** Tab 3 filters stores by city and Tab 2 searches Q1–Q12; Tab 3 hourly chart and Tab 4 weekly/experiment panels display all hours/weeks/arms simultaneously with no dropdown filter (not added per scope freeze).
+- **Optional follow-up commit/push:** Only the post-QA wording updates in `PROGRESS.md` and `FINAL_RELEASE_READINESS.md` are local (uncommitted) right now.
 
 ---
 
@@ -104,10 +99,9 @@ No rendered screenshots or live Chrome DevTools console logs could be captured. 
   - Full `100%` unrecoverable refund cash loss flips BLR+MUM `@₹25` negative (`−₹1.73L` / 8 wks); confirming vendor/spoilage recovery is a key finance gate.
   - W16 lift CI (`[−7.5%, +7.4%]`) is wide enough that it establishes sharp decay and indistinguishability from 0, not exact zero.
   - Store-closure savings, `₹35` fee, and `₹650–₹700` MOV scenarios are projections (non-causal; elasticity above `₹25` was not tested).
-- **Operational:** Confirm visual layout in Chrome across desktop/tablet/mobile widths using the checklist in §1 before sharing with judges.
 
 ---
 
 ## 8. Final Submission-Readiness Verdict
 
-**CONDITIONALLY READY.** All data, SQL/Python analytics, independent 10-check audit, CFO memo, offline dashboard build, SVG bounds, JSON parity, secret scan, and `18/18` pytest checks **PASS**. Complete the 2-minute manual visual check of `dashboard/index.html` in Chrome and approve pushing the local QA fix commit to `origin/main`.
+**SUBMISSION READY.** All data, SQL/Python analytics, independent 10-check audit, CFO memo, offline dashboard build, SVG bounds, JSON parity, secret scan, `18/18` pytest checks, manual browser QA, and GitHub push (`89fbc07`) **PASS**.
